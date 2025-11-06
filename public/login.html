@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Login - Multi-Language Aggregation</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="auth">
+      <h1>Login</h1>
+      <form id="login-form">
+        <input id="username" placeholder="Username" required />
+        <input id="password" placeholder="Password" type="password" required />
+        <button type="submit">Login</button>
+        <p>No account? <a href="/register">Register</a></p>
+      </form>
+    </main>
+    <script>
+      const api = "/api";
+      document
+        .getElementById("login-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const username = document.getElementById("username").value;
+          const password = document.getElementById("password").value;
+
+          const res = await fetch(`${api}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await res.json();
+          if (!data.token) {
+            alert(data.message || "Login failed");
+            return;
+          }
+          localStorage.setItem("token", data.token);
+          localStorage.setItem("username", data.username);
+          location.href = "/";
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Language Aggregation</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🌍 Multi-Language Aggregation</h1>
+      <div class="user-info">
+        <span id="user-name"></span>
+        <button id="logout-btn">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls">
+        <form id="item-form">
+          <input id="text" placeholder="Enter text..." required />
+          <input
+            id="language"
+            placeholder="Language code e.g. en, hi, ta"
+            required
+          />
+          <input id="source" placeholder="Source (optional)" />
+          <button type="submit">Add</button>
+        </form>
+
+        <div class="filters">
+          <input id="search" placeholder="Search text..." />
+          <input id="lang-filter" placeholder="Filter by language (e.g., en)" />
+          <button id="reload">Reload</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Items</h2>
+        <ul id="item-list"></ul>
+      </section>
+
+      <section>
+        <h2>Stats</h2>
+        <div class="stats">
+          <div>
+            <h3>Counts per Language</h3>
+            <ul id="stat-langs"></ul>
+          </div>
+          <div>
+            <h3>Daily (last 14 days)</h3>
+            <ul id="stat-daily"></ul>
+          </div>
+          <div>
+            <h3>Top Sources</h3>
+            <ul id="stat-sources"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
